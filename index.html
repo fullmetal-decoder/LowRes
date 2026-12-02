@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="LowRes plans trips to Japan, Germany, London and more.">
+  <meta name="description" content="LowRes plans trips to Japan, South Korea, Thailand, France, Italy, Spain and more.">
   <title>LowRes | Travel and Tours</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -44,15 +44,19 @@
             Destinations
           </button>
           <ul class="dropdown">
+            <li class="dropdown-label">Asia</li>
             <li><a href="#destinations">Japan</a></li>
-            <li><a href="#destinations">Germany</a></li>
-            <li><a href="#destinations">London</a></li>
-            <li><a href="#destinations">Iceland</a></li>
+            <li><a href="#destinations">South Korea</a></li>
+            <li><a href="#destinations">Thailand</a></li>
+            <li class="dropdown-label">Europe</li>
+            <li><a href="#destinations">France</a></li>
+            <li><a href="#destinations">Italy</a></li>
+            <li><a href="#destinations">Spain</a></li>
           </ul>
         </li>
 
         <li><a href="#packages">Packages</a></li>
-        <li><a href="#about">About</a></li>
+        <li><a href="about.html">About</a></li>
         <li><a class="nav-cta" href="#book">Book a trip</a></li>
       </ul>
     </nav>
@@ -64,8 +68,7 @@
     <section class="hero" aria-label="Featured destinations">
       <div class="slider" id="slider">
         <div class="slides" id="slides">
-
-          <article class="slide slide-japan">
+          <article class="slide slide-japan" data-country="japan">
             <div class="slide-text">
               <h1>Japan</h1>
               <p>Cherry blossoms in Kyoto, neon nights in Tokyo, and ramen at midnight.</p>
@@ -73,27 +76,43 @@
             </div>
           </article>
 
-          <article class="slide slide-germany">
+          <article class="slide slide-korea" data-country="korea">
             <div class="slide-text">
-              <h2>Germany</h2>
-              <p>Castles on the Rhine, Berlin street art, and Christmas markets in Nuremberg.</p>
-              <a class="btn" href="#book">Plan Germany</a>
+              <h2>South Korea</h2>
+              <p>Palaces and hanok streets in Seoul, beaches in Busan, and Korean BBQ every night.</p>
+              <a class="btn" href="#book">Plan South Korea</a>
             </div>
           </article>
 
-          <article class="slide slide-london">
+          <article class="slide slide-thailand" data-country="thailand">
             <div class="slide-text">
-              <h2>London</h2>
-              <p>Walk the Thames, catch a West End show, and eat your way through Borough Market.</p>
-              <a class="btn" href="#book">Plan London</a>
+              <h2>Thailand</h2>
+              <p>Golden temples in Bangkok, island hopping in the Andaman Sea, and street food on every corner.</p>
+              <a class="btn" href="#book">Plan Thailand</a>
             </div>
           </article>
 
-          <article class="slide slide-iceland">
+          <article class="slide slide-france" data-country="france">
             <div class="slide-text">
-              <h2>Iceland</h2>
-              <p>Waterfalls, black sand beaches, and a night sky full of northern lights.</p>
-              <a class="btn" href="#book">Plan Iceland</a>
+              <h2>France</h2>
+              <p>Coffee in Paris, castles in the Loire, and a tidal island abbey in Normandy.</p>
+              <a class="btn" href="#book">Plan France</a>
+            </div>
+          </article>
+
+          <article class="slide slide-italy" data-country="italy">
+            <div class="slide-text">
+              <h2>Italy</h2>
+              <p>Ruins in Rome, canals in Venice, and pasta in every town.</p>
+              <a class="btn" href="#book">Plan Italy</a>
+            </div>
+          </article>
+
+          <article class="slide slide-spain" data-country="spain">
+            <div class="slide-text">
+              <h2>Spain</h2>
+              <p>Gaudí in Barcelona, Moorish palaces in Granada, and tapas until midnight.</p>
+              <a class="btn" href="#book">Plan Spain</a>
             </div>
           </article>
 
@@ -109,32 +128,56 @@
     <!-- ============ DESTINATIONS ============ -->
     <section class="section" id="destinations">
       <h2 class="section-title">Where to next?</h2>
-      <p class="section-intro">Pick a place and we handle the flights, stays, and the schedule.</p>
+      <p class="section-intro">Pick a place and we handle the flights, stays, and the schedule. Hover over a place, or tap it on your phone, to peek inside.</p>
 
+      <h3 class="region-title">Asia</h3>
       <div class="card-grid">
-        <figure class="card">
-          <div class="card-art art-japan" role="img" aria-label="Placeholder for a Japan photo"></div>
-          <figcaption>
-            <h3>Japan</h3>
-            <p>7 days from $1,450</p>
-          </figcaption>
-        </figure>
+          <figure class="card" data-country="japan" tabindex="0">
+            <div class="card-art art-japan" role="img" aria-label="Photo of Japan"></div>
+            <figcaption>
+              <h4>Japan</h4>
+              <p class="card-meta">7 days from $1,450</p>
+            </figcaption>
+          </figure>
+          <figure class="card" data-country="korea" tabindex="0">
+            <div class="card-art art-korea" role="img" aria-label="Photo of South Korea"></div>
+            <figcaption>
+              <h4>South Korea</h4>
+              <p class="card-meta">6 days from $1,250</p>
+            </figcaption>
+          </figure>
+          <figure class="card" data-country="thailand" tabindex="0">
+            <div class="card-art art-thailand" role="img" aria-label="Photo of Thailand"></div>
+            <figcaption>
+              <h4>Thailand</h4>
+              <p class="card-meta">7 days from $1,050</p>
+            </figcaption>
+          </figure>
+      </div>
 
-        <figure class="card">
-          <div class="card-art art-germany" role="img" aria-label="Placeholder for a Germany photo"></div>
-          <figcaption>
-            <h3>Germany</h3>
-            <p>6 days from $1,180</p>
-          </figcaption>
-        </figure>
-
-        <figure class="card">
-          <div class="card-art art-london" role="img" aria-label="Placeholder for a London photo"></div>
-          <figcaption>
-            <h3>London</h3>
-            <p>5 days from $990</p>
-          </figcaption>
-        </figure>
+      <h3 class="region-title">Europe</h3>
+      <div class="card-grid">
+          <figure class="card" data-country="france" tabindex="0">
+            <div class="card-art art-france" role="img" aria-label="Photo of France"></div>
+            <figcaption>
+              <h4>France</h4>
+              <p class="card-meta">6 days from $1,650</p>
+            </figcaption>
+          </figure>
+          <figure class="card" data-country="italy" tabindex="0">
+            <div class="card-art art-italy" role="img" aria-label="Photo of Italy"></div>
+            <figcaption>
+              <h4>Italy</h4>
+              <p class="card-meta">7 days from $1,750</p>
+            </figcaption>
+          </figure>
+          <figure class="card" data-country="spain" tabindex="0">
+            <div class="card-art art-spain" role="img" aria-label="Photo of Spain"></div>
+            <figcaption>
+              <h4>Spain</h4>
+              <p class="card-meta">6 days from $1,350</p>
+            </figcaption>
+          </figure>
       </div>
     </section>
 
@@ -145,7 +188,7 @@
 
       <div class="table-wrap">
         <table>
-          <caption>Compare our three most popular trips</caption>
+          <caption>Compare our trips</caption>
           <thead>
             <tr>
               <th scope="col">Trip</th>
@@ -162,40 +205,42 @@
               <td>$1,450</td>
             </tr>
             <tr>
-              <th scope="row">Germany Castles</th>
+              <th scope="row">Korea Highlights</th>
               <td>6 days</td>
-              <td>May to September</td>
-              <td>$1,180</td>
+              <td>April to June, September to November</td>
+              <td>$1,250</td>
             </tr>
             <tr>
-              <th scope="row">London Weekender</th>
-              <td>5 days</td>
-              <td>All year</td>
-              <td>$990</td>
+              <th scope="row">Thailand Escape</th>
+              <td>7 days</td>
+              <td>November to February</td>
+              <td>$1,050</td>
+            </tr>
+            <tr>
+              <th scope="row">France Essentials</th>
+              <td>6 days</td>
+              <td>April to June, September to October</td>
+              <td>$1,650</td>
+            </tr>
+            <tr>
+              <th scope="row">Italy Grand Tour</th>
+              <td>7 days</td>
+              <td>April to June, September to October</td>
+              <td>$1,750</td>
+            </tr>
+            <tr>
+              <th scope="row">Spain Sun and Culture</th>
+              <td>6 days</td>
+              <td>March to June, September to November</td>
+              <td>$1,350</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <h2 class="section-title">About LowRes</h2>
-      <div class="about-grid">
-        <p>
-          We started LowRes because trip planning felt like a hundred open tabs.
-          Now one team builds your whole itinerary, so you spend less time
-          comparing and more time going.
-        </p>
-        <details>
-          <summary>What does the name mean?</summary>
-          <p>Low resolution is what you get from a screen. We would rather you see it in full detail, in person.</p>
-        </details>
-      </div>
-    </section>
-
     <!-- ============ BOOKING FORM ============ -->
-    <section class="section section-alt" id="book">
+    <section class="section" id="book">
       <h2 class="section-title">Book a trip</h2>
       <p class="section-intro">Tell us where and when. We reply within one day.</p>
 
@@ -210,9 +255,11 @@
         <select id="destination" name="destination" required>
           <option value="">Choose a place</option>
           <option>Japan</option>
-          <option>Germany</option>
-          <option>London</option>
-          <option>Iceland</option>
+          <option>South Korea</option>
+          <option>Thailand</option>
+          <option>France</option>
+          <option>Italy</option>
+          <option>Spain</option>
         </select>
 
         <label for="date">Travel date</label>
@@ -241,7 +288,7 @@
         <ul>
           <li><a href="#destinations">Destinations</a></li>
           <li><a href="#packages">Packages</a></li>
-          <li><a href="#about">About</a></li>
+          <li><a href="about.html">About</a></li>
         </ul>
       </div>
 
@@ -265,7 +312,7 @@
       </div>
     </div>
 
-    <p class="copyright">&copy; <span id="year">2026</span> LowRes. All rights reserved.</p>
+    <p class="copyright">&copy; <span id="year">2026</span> LowRes. All rights reserved. Photos from Wikipedia and Wikimedia Commons.</p>
   </footer>
 
 </body>

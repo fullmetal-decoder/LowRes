@@ -264,10 +264,12 @@ img, svg {
   background-position: center;
 }
 
-.slide-japan   { --grad: linear-gradient(135deg, #5b2a5e 0%, #c0506b 55%, #f0a07a 100%); }
-.slide-germany { --grad: linear-gradient(135deg, #1d3b34 0%, #3f7a5c 55%, #c9b36b 100%); }
-.slide-london  { --grad: linear-gradient(135deg, #1b2a4a 0%, #4a5f8c 55%, #b7c3d9 100%); }
-.slide-iceland { --grad: linear-gradient(135deg, #0b3a4a 0%, #1f8a8a 55%, #7ae0b6 100%); }
+.slide-japan { --grad: linear-gradient(135deg, #5b2a5e 0%, #c0506b 55%, #f0a07a 100%); }
+.slide-korea { --grad: linear-gradient(135deg, #1b2a6b 0%, #c0394f 55%, #f2c6a0 100%); }
+.slide-thailand { --grad: linear-gradient(135deg, #0b4a5a 0%, #1fa59a 55%, #f0c36b 100%); }
+.slide-france { --grad: linear-gradient(135deg, #1b2a6b 0%, #6b7fc9 55%, #e7a7b8 100%); }
+.slide-italy { --grad: linear-gradient(135deg, #2d4a2b 0%, #8fae5a 55%, #d9674f 100%); }
+.slide-spain { --grad: linear-gradient(135deg, #7a2a1d 0%, #d9822b 55%, #f2d36b 100%); }
 
 .slide-text {
   max-width: 640px;
@@ -373,7 +375,7 @@ img, svg {
 /* ---------- Destination cards ---------- */
 .card-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: 24px;
 }
 
@@ -382,22 +384,29 @@ img, svg {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  overflow: hidden;
+  position: relative;
 }
 
 .card-art {
   aspect-ratio: 4 / 3;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background-image: var(--img, none), var(--grad);
+  background-size: cover;
+  background-position: center;
 }
 
-.art-japan   { background: linear-gradient(135deg, #5b2a5e, #c0506b 60%, #f0a07a); }
-.art-germany { background: linear-gradient(135deg, #1d3b34, #3f7a5c 60%, #c9b36b); }
-.art-london  { background: linear-gradient(135deg, #1b2a4a, #4a5f8c 60%, #b7c3d9); }
+.art-japan { --grad: linear-gradient(135deg, #5b2a5e 0%, #c0506b 55%, #f0a07a 100%); }
+.art-korea { --grad: linear-gradient(135deg, #1b2a6b 0%, #c0394f 55%, #f2c6a0 100%); }
+.art-thailand { --grad: linear-gradient(135deg, #0b4a5a 0%, #1fa59a 55%, #f0c36b 100%); }
+.art-france { --grad: linear-gradient(135deg, #1b2a6b 0%, #6b7fc9 55%, #e7a7b8 100%); }
+.art-italy { --grad: linear-gradient(135deg, #2d4a2b 0%, #8fae5a 55%, #d9674f 100%); }
+.art-spain { --grad: linear-gradient(135deg, #7a2a1d 0%, #d9822b 55%, #f2d36b 100%); }
 
 .card figcaption {
   padding: 18px 20px 22px;
 }
 
-.card h3 {
+.card h4 {
   font-size: 1.5rem;
   margin-bottom: 0.15em;
 }
@@ -652,4 +661,153 @@ details p {
   .btn {
     transition: none;
   }
+}
+
+/* ==========================================================
+   REGION TITLES, DESTINATION POPUP, ABOUT PAGE
+   ========================================================== */
+.region-title {
+  font-size: 1.3rem;
+  color: var(--accent);
+  margin: 2.2rem 0 1rem;
+}
+
+.region-title:first-of-type {
+  margin-top: 0;
+}
+
+.dropdown-label {
+  padding: 0.5em 0.9em 0.2em;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.card:focus-visible {
+  outline-offset: 4px;
+  border-radius: var(--radius);
+}
+
+/* The popup window that opens over a card */
+.popup {
+  position: absolute;
+  top: -12px;
+  left: -12px;
+  right: -12px;
+  z-index: 30;
+  background: var(--surface);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(8px) scale(0.97);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+}
+
+.card:focus-visible .popup,
+.card.open .popup {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: none;
+}
+
+@media (hover: hover) {
+  .card:hover .popup {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+
+/* Slowly scrolling row of tourist spots */
+.popup-gallery {
+  height: 170px;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.popup-track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  animation: popup-scroll 36s linear infinite;
+}
+
+@keyframes popup-scroll {
+  to { transform: translateX(-50%); }
+}
+
+.popup-tile {
+  position: relative;
+  flex: 0 0 230px;
+  height: 100%;
+  margin-right: 6px;
+  background-image: var(--img, none), var(--grad, linear-gradient(135deg, #27406d, #182a4d));
+  background-size: cover;
+  background-position: center;
+}
+
+.popup-tile span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 26px 12px 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.3;
+  background: linear-gradient(to top, rgba(9, 19, 42, 0.9), transparent);
+}
+
+.popup-body {
+  padding: 14px 18px 18px;
+}
+
+.popup-region {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+
+.popup .popup-body h4 {
+  font-size: 1.4rem;
+  margin: 0 0 0.3em;
+}
+
+.popup-body p {
+  color: var(--muted);
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.popup-body .popup-price {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+
+.popup-price strong {
+  color: var(--accent);
+  font-size: 1.15rem;
+}
+
+/* About page */
+.page-main {
+  padding-top: var(--header-h);
+}
+
+.about-cta {
+  margin: 2.5rem 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .popup { transition: none; }
+  .popup-track { animation: none; }
+  .popup-gallery { overflow-x: auto; }
 }
