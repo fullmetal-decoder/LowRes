@@ -164,7 +164,7 @@ img, svg {
 
 .nav-cta {
   background: var(--accent);
-  color: var(--accent-dark) !important;
+  color: var(--accent-light) !important;
   font-weight: 600 !important;
 }
 
