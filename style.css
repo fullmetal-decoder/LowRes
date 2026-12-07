@@ -1,5 +1,5 @@
 /* ==========================================================
-   LowRes | style.css
+   Blue Horizon | style.css
    Palette
    --bg       slightly dark navy (easy on the eyes)
    --surface  a lighter navy for cards and bars
@@ -126,11 +126,8 @@ img, svg {
 }
 
 .brand-logo {
-  fill: var(--accent);
-}
-
-.brand-logo .logo-cut {
-  fill: var(--bg);
+  height: 48px;
+  width: auto;
 }
 
 .brand-name {
