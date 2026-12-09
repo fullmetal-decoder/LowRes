@@ -32,7 +32,9 @@ var COUNTRIES = {
         "name": "Kinkaku-ji, Kyoto",
         "wiki": "Kinkaku-ji"
       }
-    ]
+    ],
+    "season": "March to May",
+    "pkg": "Japan Classic"
   },
   "korea": {
     "name": "South Korea",
@@ -58,7 +60,9 @@ var COUNTRIES = {
         "name": "Haeundae Beach, Busan",
         "wiki": "Haeundae Beach"
       }
-    ]
+    ],
+    "season": "April to June, September to November",
+    "pkg": "Korea Highlights"
   },
   "thailand": {
     "name": "Thailand",
@@ -84,14 +88,16 @@ var COUNTRIES = {
         "name": "Ayutthaya Historical Park",
         "wiki": "Ayutthaya Historical Park"
       }
-    ]
+    ],
+    "season": "November to February",
+    "pkg": "Thailand Escape"
   },
   "france": {
     "name": "France",
     "region": "Europe",
     "days": 6,
     "price": 1650,
-    "cover": "Eiffel Tower",
+    "cover": "Arc de Triomphe",
     "about": "Cafes and museums in Paris, the gardens of Versailles, and an abbey on a tidal island in Normandy. Bring an appetite for bread, cheese, and pastry.",
     "spots": [
       {
@@ -99,8 +105,8 @@ var COUNTRIES = {
         "wiki": "Louvre"
       },
       {
-        "name": "Notre-Dame de Paris",
-        "wiki": "Notre-Dame de Paris"
+        "name": "Eiffel Tower, Paris",
+        "wiki": "Eiffel Tower"
       },
       {
         "name": "Palace of Versailles",
@@ -110,7 +116,9 @@ var COUNTRIES = {
         "name": "Mont-Saint-Michel, Normandy",
         "wiki": "Mont-Saint-Michel"
       }
-    ]
+    ],
+    "season": "April to June, September to October",
+    "pkg": "France Essentials"
   },
   "italy": {
     "name": "Italy",
@@ -136,7 +144,9 @@ var COUNTRIES = {
         "name": "Amalfi Coast",
         "wiki": "Amalfi Coast"
       }
-    ]
+    ],
+    "season": "April to June, September to October",
+    "pkg": "Italy Grand Tour"
   },
   "spain": {
     "name": "Spain",
@@ -162,7 +172,9 @@ var COUNTRIES = {
         "name": "Royal Palace of Madrid",
         "wiki": "Royal Palace of Madrid"
       }
-    ]
+    ],
+    "season": "March to June, September to November",
+    "pkg": "Spain Sun and Culture"
   }
 };
 
@@ -424,28 +436,100 @@ function setYear() {
 }
 
 // ----------------------------------------------------------
-// 6. Destination cards: photo, price, and the popup window
-//    (hover on desktop, tap on phones, focus with the keyboard)
+// 6. Destination cards
+//    Hover: small popup (scrolling photos + short description)
+//    Click or tap: full-info window with price and everything else
+//    Hero buttons and the Destinations menu open the same window
 // ----------------------------------------------------------
 function setupDestinations() {
   var cards = document.querySelectorAll(".card[data-country]");
   if (!cards.length) return;
 
-  var touchOnly = window.matchMedia("(hover: none)").matches;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function closeAll() {
-    cards.forEach(function (c) { c.classList.remove("open"); });
+  // ---- The full-info window (built once, filled each time it opens) ----
+  var modal = document.createElement("dialog");
+  modal.className = "modal";
+  modal.setAttribute("aria-labelledby", "modalTitle");
+  document.body.appendChild(modal);
+
+  function openModal(id) {
+    var c = COUNTRIES[id];
+    if (!c) return;
+    var price = "$" + c.price.toLocaleString("en-US");
+
+    var tiles = "";
+    var places = "";
+    c.spots.forEach(function (s) {
+      tiles += '<div class="popup-tile" data-wiki="' + s.wiki + '"><span>' + s.name + "</span></div>";
+      places += "<li>" + s.name + "</li>";
+    });
+
+    modal.innerHTML =
+      '<button class="modal-close" type="button" aria-label="Close">&times;</button>' +
+      '<div class="popup-gallery" aria-hidden="true"><div class="popup-track">' + tiles + tiles + "</div></div>" +
+      '<div class="modal-body">' +
+        '<p class="popup-region">' + c.region + " | " + c.pkg + "</p>" +
+        '<h2 id="modalTitle">' + c.name + "</h2>" +
+        '<p class="modal-about">' + c.about + "</p>" +
+        '<dl class="modal-facts">' +
+          '<div><dt>Estimated price</dt><dd class="price">' + price + " <small>per person</small></dd></div>" +
+          "<div><dt>Length of trip</dt><dd>" + c.days + " days</dd></div>" +
+          "<div><dt>Best time to go</dt><dd>" + c.season + "</dd></div>" +
+        "</dl>" +
+        "<h3>Places you will see</h3>" +
+        '<ul class="modal-list">' + places + "</ul>" +
+        "<h3>Included in every package</h3>" +
+        '<ul class="modal-list"><li>Round-trip flights</li><li>Hotel stays</li><li>A local guide</li></ul>' +
+        '<div class="modal-actions"><button class="btn" type="button" data-book="' + id + '">Book this trip</button></div>' +
+      "</div>";
+
+    modal.querySelectorAll(".popup-tile").forEach(function (t) {
+      applyPhoto(t, t.dataset.wiki, 640);
+    });
+
+    document.documentElement.classList.add("modal-open");
+    if (typeof modal.showModal === "function") {
+      if (!modal.open) modal.showModal();
+    } else {
+      modal.setAttribute("open", "");
+    }
+    modal.scrollTop = 0;
   }
 
+  modal.addEventListener("click", function (e) {
+    var bookBtn = e.target.closest("[data-book]");
+    if (e.target === modal || e.target.closest(".modal-close")) {
+      modal.close();
+    } else if (bookBtn) {
+      var c = COUNTRIES[bookBtn.dataset.book];
+      modal.close();
+      var select = document.getElementById("destination");
+      if (select && c) select.value = c.name;
+      var bookingSection = document.getElementById("book");
+      if (bookingSection) bookingSection.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+    }
+  });
+
+  modal.addEventListener("close", function () {
+    document.documentElement.classList.remove("modal-open");
+    // Clear a link like index.html#japan so a refresh does not reopen it
+    if (COUNTRIES[location.hash.slice(1)]) {
+      history.replaceState(null, "", location.pathname + location.search);
+    }
+  });
+
+  // ---- The cards ----
   cards.forEach(function (card) {
-    var c = COUNTRIES[card.dataset.country];
+    var id = card.dataset.country;
+    var c = COUNTRIES[id];
     if (!c) return;
 
     var price = "$" + c.price.toLocaleString("en-US");
     card.querySelector(".card-meta").textContent = c.days + " days from " + price;
     applyPhoto(card.querySelector(".card-art"), c.cover, 960);
 
-    // Build the popup: two copies of the tiles so the scroll loops smoothly
+    // Hover popup: scrolling photos and a short description (no price)
     var tiles = "";
     c.spots.forEach(function (s) {
       tiles += '<div class="popup-tile" data-wiki="' + s.wiki + '"><span>' + s.name + "</span></div>";
@@ -461,12 +545,11 @@ function setupDestinations() {
         '<p class="popup-region">' + c.region + "</p>" +
         "<h4>" + c.name + "</h4>" +
         "<p>" + c.about + "</p>" +
-        '<p class="popup-price">Estimated price: from <strong>' + price + "</strong> per person (" +
-          c.days + " days, flights, hotel, and guide)</p>" +
+        '<p class="popup-hint">Click for full details</p>' +
       "</div>";
     card.appendChild(popup);
 
-    // Load the spot photos the first time the popup opens
+    // Load the spot photos the first time the popup is shown
     var loaded = false;
     function loadSpots() {
       if (loaded) return;
@@ -478,22 +561,31 @@ function setupDestinations() {
     card.addEventListener("mouseenter", loadSpots);
     card.addEventListener("focusin", loadSpots);
 
-    // Phones have no hover, so a tap opens or closes the popup
-    if (touchOnly) {
-      card.addEventListener("click", function (e) {
-        e.stopPropagation();
-        var wasOpen = card.classList.contains("open");
-        closeAll();
-        if (!wasOpen) {
-          card.classList.add("open");
-          loadSpots();
-        }
-      });
-    }
+    // Click, tap, or Enter/Space opens the full window
+    card.setAttribute("role", "button");
+    card.setAttribute("aria-haspopup", "dialog");
+    card.addEventListener("click", function () { openModal(id); });
+    card.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openModal(id);
+      }
+    });
   });
 
-  if (touchOnly) document.addEventListener("click", closeAll);
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") closeAll();
+  // Hero buttons and menu items (they carry data-open="japan" etc.)
+  document.querySelectorAll("[data-open]").forEach(function (link) {
+    link.addEventListener("click", function (e) {
+      e.preventDefault();
+      openModal(link.dataset.open);
+    });
   });
+
+  // Arriving from another page with index.html#japan
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    if (COUNTRIES[id]) openModal(id);
+  }
+  window.addEventListener("hashchange", openFromHash);
+  openFromHash();
 }

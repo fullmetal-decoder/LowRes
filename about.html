@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="icon" href="logo-dark.svg" type="image/svg+xml">
+  <link rel="icon" href="img/logo-dark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
@@ -37,13 +37,13 @@
           </button>
           <ul class="dropdown">
             <li class="dropdown-label">Asia</li>
-            <li><a href="index.html#destinations">Japan</a></li>
-            <li><a href="index.html#destinations">South Korea</a></li>
-            <li><a href="index.html#destinations">Thailand</a></li>
+            <li><a href="index.html#japan" data-open="japan">Japan</a></li>
+            <li><a href="index.html#korea" data-open="korea">South Korea</a></li>
+            <li><a href="index.html#thailand" data-open="thailand">Thailand</a></li>
             <li class="dropdown-label">Europe</li>
-            <li><a href="index.html#destinations">France</a></li>
-            <li><a href="index.html#destinations">Italy</a></li>
-            <li><a href="index.html#destinations">Spain</a></li>
+            <li><a href="index.html#france" data-open="france">France</a></li>
+            <li><a href="index.html#italy" data-open="italy">Italy</a></li>
+            <li><a href="index.html#spain" data-open="spain">Spain</a></li>
           </ul>
         </li>
 
@@ -70,6 +70,50 @@
         </details>
       </div>
       <p class="about-cta"><a class="btn" href="index.html#book">Book a trip</a></p>
+    </section>
+
+    <section class="section section-alt" id="about-us">
+      <h2 class="section-title">About Us</h2>
+      <p class="team-statement">
+        We are a group of students from the University of Cebu taking a
+        Bachelor of Science in Information Technology. Blue Horizon is our
+        first group project website for travel and tourism.
+      </p>
+
+      <details class="members">
+        <summary>Meet the members</summary>
+
+        <div class="member">
+          <img src="img/dave.jpg" alt="Photo of Dave Niño V. Rosales" width="400" height="400">
+          <p>
+            Hi, I'm Dave Niño V. Rosales. I'm studying Information Technology at
+            the University of Cebu Main Campus. I enjoy working with computers
+            and watching anime, and one day I hope to work at a good company.
+          </p>
+        </div>
+
+        <div class="member">
+          <img src="img/abraham.jpg" alt="Photo of Abraham Dave Balacy" width="400" height="400">
+          <p>
+            Hi, I am Abraham Dave Balacy. I'm a 1st-Year BSIT student studying at
+            University of Cebu Main Campus. I like discovering new things and
+            testing my capabilities. My skills could prove fairly competent in
+            this industry and I'll do my best to make it count.
+          </p>
+        </div>
+
+        <div class="member">
+          <img src="img/catherine.jpg" alt="Photo of Catherine D. Ygot" width="400" height="400">
+          <p>
+            Hi! I'm Catherine D. Ygot, 19 years of age from Tuyom, Carcar City,
+            Cebu. I am currently studying Information Technology at University
+            of Cebu - Main Campus. Not a smart student but a curious one. I love
+            cats and wished to have a better future.
+          </p>
+        </div>
+
+        <!-- To add another member, copy the whole <div class="member"> block above and paste it here -->
+      </details>
     </section>
   </main>
 
