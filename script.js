@@ -227,18 +227,38 @@ document.addEventListener("DOMContentLoaded", function () {
 // ----------------------------------------------------------
 function setupHeaderHide() {
   var header = document.getElementById("siteHeader");
-  var threshold = 40; // pixels scrolled before hiding
+  var nav = document.getElementById("mainNav");
+  var lastY = window.scrollY;
+  var hideafter = 80;
+  var minMove = 6;
+  var waiting = false;
 
-  function check() {
-    if (window.scrollY > threshold) {
-      header.classList.add("is-hidden");
-    } else {
+  function update() {
+    var y = window.scrollY;
+    var menuOpen = nav && nav.classList.contains("open");
+
+    if (y <= hideafter || menuOpen) {
       header.classList.remove("is-hidden");
+      lastY = y;
+    } else if (Math.abs(y - lastY) > minMove) {
+      if (y > lastY) {
+        header.classList.add("is-hidden");
+      } else {
+        header.classList.remove("is-hidden");
+      }
+      lastY = y;
     }
+    waiting = false;
   }
-
-  window.addEventListener("scroll", check, { passive: true });
-  check();
+  
+  window.addEventListener("scroll", function () {
+    if (!waiting) {
+      waiting = true;
+      requestAnimationFrame(update);
+    }
+  }, { passive: true });
+  
+  update(); // initial check in case the page is already scrolled
 }
 
 // ----------------------------------------------------------
